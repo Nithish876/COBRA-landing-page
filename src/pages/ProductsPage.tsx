@@ -77,18 +77,18 @@ export const ProductsPage: React.FC = () => {
             {/* Left Column: Comprehensive Product Details */}
             <div className="products-secure-note-content">
               <p className="products-navy-para">
-                Secure NOTE is COBRA's own secure digital note application, created for people who want a private and reliable place to keep their important information.
+                ELDIDI NOTE is COBRA's own secure digital note application, created for people who want a private and reliable place to keep their important information.
               </p>
               <p className="products-navy-para">
-                Unlike ordinary note-taking applications, Secure NOTE was designed with a security-first approach. From account identity and encryption to device protection and secure backup, the application is built to keep your information protected throughout its lifecycle.
+                Unlike ordinary note-taking applications, ELDIDI NOTE was designed with a security-first approach. From account identity and encryption to device protection and secure backup, the application is built to keep your information protected throughout its lifecycle.
               </p>
               <p className="products-navy-para">
-                Secure NOTE works offline, helping keep your personal notes away from unnecessary online exposure. Your information is protected using modern encryption and multiple layers of security designed to provide stronger protection for your valuable data.
+                ELDIDI NOTE works offline, helping keep your personal notes away from unnecessary online exposure. Your information is protected using modern encryption and multiple layers of security designed to provide stronger protection for your valuable data.
               </p>
 
               <h4 className="products-navy-subheading">Security at Every Layer</h4>
               <p className="products-navy-subtext">
-                Secure NOTE incorporates multiple protection mechanisms, including:
+                ELDIDI NOTE incorporates multiple protection mechanisms, including:
               </p>
 
               <ol className="products-security-numbered-list">
@@ -108,7 +108,7 @@ export const ProductsPage: React.FC = () => {
 
               <h4 className="products-navy-subheading">Built for Real People</h4>
               <p className="products-navy-para" style={{ marginBottom: 0 }}>
-                Secure NOTE isn't designed only for technology experts. It is designed for everyday people who need a secure place for their personal notes, important information, records and other valuable digital content. Whether you use it for everyday notes or information you consider important, Secure NOTE gives you a dedicated environment where privacy and security are treated as fundamental features, not optional extras.
+                ELDIDI NOTE isn't designed only for technology experts. It is designed for everyday people who need a secure place for their personal notes, important information, records and other valuable digital content. Whether you use it for everyday notes or information you consider important, ELDIDI NOTE gives you a dedicated environment where privacy and security are treated as fundamental features, not optional extras.
               </p>
             </div>
 
@@ -125,7 +125,7 @@ export const ProductsPage: React.FC = () => {
                 <div className="products-phone-screen">
                   <img
                     src="/assets/mobile_app_screenshot.png"
-                    alt="Secure NOTE Mobile App Screenshot"
+                    alt="ELDIDI NOTE Mobile App Screenshot"
                     className="products-phone-img"
                     loading="lazy"
                   />
@@ -140,9 +140,9 @@ export const ProductsPage: React.FC = () => {
               id="btn-explore-secure-note"
               className="products-explore-btn"
               onClick={handleExploreClick}
-              aria-label="Explore Secure NOTE"
+              aria-label="Explore ELDIDI NOTE"
             >
-              Explore Secure NOTE
+              Explore ELDIDI NOTE
             </button>
           </div>
         </div>
@@ -155,7 +155,7 @@ export const ProductsPage: React.FC = () => {
           </h2>
 
           <p className="products-purpose-text">
-            <strong>COBRA</strong> brings together IT expertise, quality-focused services and its own technology products under one vision: to create technology people can depend on. From developing digital solutions for clients to building our own products such as Secure NOTE, we focus on practical innovation, reliable performance and strong security.
+            <strong>COBRA</strong> brings together IT expertise, quality-focused services and its own technology products under one vision: to create technology people can depend on. From developing digital solutions for clients to building our own products such as ELDIDI NOTE, we focus on practical innovation, reliable performance and strong security.
           </p>
 
           <p className="products-purpose-highlight">

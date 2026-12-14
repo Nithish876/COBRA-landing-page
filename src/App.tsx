@@ -7,9 +7,11 @@ import { SecuritySection } from './pages/SecuritySection';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsAndConditionsPage } from './pages/TermsAndConditionsPage';
+import { DeleteAccountPage } from './pages/DeleteAccountPage';
 import { useThemeStore } from './stores/useThemeStore';
-import { useNavStore } from './stores/useNavStore';
-import type { PageType } from './types';
+import { resolvePageFromLocation, useNavStore } from './stores/useNavStore';
 
 export const App: React.FC = () => {
   const initThemeListener = useThemeStore((state) => state.initThemeListener);
@@ -20,27 +22,36 @@ export const App: React.FC = () => {
     return cleanup;
   }, [initThemeListener]);
 
-  // Sync with URL hash on initial load and on hashchange
+  // Update browser tab title for dedicated legal / deletion routes
   useEffect(() => {
-    const handleHash = () => {
-      const hash = (window.location.hash.replace('#', '') || 'home') as PageType;
-      const validPages: PageType[] = ['home', 'services', 'products', 'security', 'privacy', 'about', 'contact'];
-      if (validPages.includes(hash)) {
-        const state = useNavStore.getState();
-        if (hash !== state.currentPage) {
-          const history = state.pageHistory;
-          if (history.length > 1 && history[history.length - 2] === hash) {
-            state.goBack();
-          } else {
-            state.setCurrentPage(hash);
-          }
-        }
+    if (currentPage === 'privacy-policy') {
+      document.title = 'Privacy Policy | COBRA ELDIDI NOTE';
+    } else if (currentPage === 'terms-and-conditions') {
+      document.title = 'Terms & Conditions | COBRA ELDIDI NOTE';
+    } else if (currentPage === 'delete-account') {
+      document.title = 'Delete Your COBRA Account | COBRA ELDIDI NOTE';
+    } else {
+      document.title = 'COBRA - Uncompromised Security | Cyber Vault';
+    }
+  }, [currentPage]);
+
+  // Sync with URL path & hash on initial load, popstate, and hashchange
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const targetPage = resolvePageFromLocation();
+      const state = useNavStore.getState();
+      if (targetPage !== state.currentPage) {
+        state.setCurrentPage(targetPage, false);
       }
     };
 
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+    syncFromUrl();
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
   }, []);
 
   // Render the current page separately
@@ -55,6 +66,12 @@ export const App: React.FC = () => {
         return <SecuritySection />;
       case 'privacy':
         return <PrivacyPage />;
+      case 'privacy-policy':
+        return <PrivacyPolicyPage />;
+      case 'terms-and-conditions':
+        return <TermsAndConditionsPage />;
+      case 'delete-account':
+        return <DeleteAccountPage />;
       case 'about':
         return <AboutPage />;
       case 'contact':

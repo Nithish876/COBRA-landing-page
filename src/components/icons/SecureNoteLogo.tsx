@@ -13,7 +13,7 @@ export const SecureNoteIcon: React.FC<{ size?: number; className?: string }> = (
   return (
     <img
       src="/assets/secure-note-logo.svg"
-      alt="Secure NOTE Logo"
+      alt="ELDIDI NOTE Logo"
       width={size}
       height={Math.round((size * 523) / 483)}
       className={className}
@@ -51,7 +51,7 @@ export const SecureNoteLogo: React.FC<SecureNoteLogoProps> = ({
             userSelect: 'none',
           }}
         >
-          <span style={{ color: '#ED3237' }}>Secure</span>
+          <span style={{ color: '#ED3237' }}>ELDIDI</span>
           <span style={{ color: '#022A48' }}>NOTE</span>
         </span>
       )}

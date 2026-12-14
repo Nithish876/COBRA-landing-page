@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|favicon\\.ico|favicon\\.svg|icons\\.svg|COBRA_cyber_vault_hero_section\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

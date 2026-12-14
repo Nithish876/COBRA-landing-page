@@ -24,7 +24,19 @@ export interface SocialLink {
   color: string;
 }
 
-export type PageType = 'home' | 'services' | 'about' | 'privacy' | 'modules' | 'products' | 'contact' | 'settings' | 'security';
+export type PageType =
+  | 'home'
+  | 'services'
+  | 'about'
+  | 'privacy'
+  | 'privacy-policy'
+  | 'terms-and-conditions'
+  | 'delete-account'
+  | 'modules'
+  | 'products'
+  | 'contact'
+  | 'settings'
+  | 'security';
 
 export type ActiveModal = 'settings' | 'explore' | 'contact' | 'info' | 'features' | 'services' | null;
 

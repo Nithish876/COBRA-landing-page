@@ -68,7 +68,7 @@ export const ModulesPage: React.FC = () => {
                 MODULE 01
               </div>
               <h3 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
-                Secure Notes & Secret Locker
+                ELDIDI NOTE & Secret Locker
               </h3>
               <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '20px' }}>
                 End-to-end encrypted personal vault for confidential documents, passwords, seed phrases, and notes.

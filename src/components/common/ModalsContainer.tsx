@@ -93,7 +93,7 @@ export const ModalsContainer: React.FC = () => {
           </p>
           <ul style={{ listStyleType: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <li style={{ padding: '10px 14px', borderRadius: '10px', backgroundColor: 'var(--bg-page)', border: '1px solid var(--border-subtle)' }}>
-              <strong>Secure Notes & Vault:</strong> End-to-end encrypted secret locker with biometrics.
+              <strong>ELDIDI NOTE & Vault:</strong> End-to-end encrypted secret locker with biometrics.
             </li>
             <li style={{ padding: '10px 14px', borderRadius: '10px', backgroundColor: 'var(--bg-page)', border: '1px solid var(--border-subtle)' }}>
               <strong>Encrypted Backup:</strong> Decentralized, cold-storage compatible automated snapshots.

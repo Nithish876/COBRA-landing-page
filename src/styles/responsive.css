@@ -198,3 +198,52 @@
     max-height: clamp(240px, 50vh, 380px) !important;
   }
 }
+
+@media (max-width: 1024px) {
+  .footer-right-group {
+    gap: 14px;
+  }
+
+  .legal-page-wrapper {
+    padding: 16px 64px 32px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content-flow {
+    padding-bottom: 118px;
+  }
+
+  .footer-right-group {
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .footer-legal-links {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .footer-legal-link {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .legal-page-wrapper {
+    padding: 16px 46px 28px 12px !important;
+  }
+
+  .legal-section-card,
+  .delete-form-card,
+  .delete-warning-card,
+  .delete-success-card {
+    padding: 20px 16px;
+  }
+
+  .delete-confirm-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

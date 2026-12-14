@@ -20,7 +20,7 @@ export const ContactPage: React.FC = () => {
     if (errorMsg) setErrorMsg(null);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.firstName.trim() || !formData.email.trim() || !formData.queryDetails.trim()) {
       setErrorMsg('Please fill in your name, email, and query details.');
@@ -28,9 +28,36 @@ export const ContactPage: React.FC = () => {
     }
 
     setIsSubmitting(true);
-    // Simulate submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg(null);
+
+    try {
+      const response = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          firstName: formData.firstName.trim(),
+          lastName: formData.lastName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          queryDetails: formData.queryDetails.trim(),
+        }),
+      });
+
+      const result = (await response.json().catch(() => ({}))) as {
+        success?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || !result.success) {
+        setErrorMsg(
+          result.error ||
+            'Unable to send your message right now. Please try again or email contact@cobra.zone directly.',
+        );
+        return;
+      }
+
       setSubmitted(true);
       setFormData({
         firstName: '',
@@ -39,7 +66,13 @@ export const ContactPage: React.FC = () => {
         phone: '',
         queryDetails: '',
       });
-    }, 600);
+    } catch {
+      setErrorMsg(
+        'Network error while sending your message. Please try again or email contact@cobra.zone directly.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

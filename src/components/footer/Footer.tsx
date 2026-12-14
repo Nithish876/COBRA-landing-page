@@ -8,8 +8,18 @@ import {
   XTwitterIcon,
   SocialButton,
 } from './SocialIcons';
+import { useNavStore } from '../../stores/useNavStore';
+import type { PageType } from '../../types';
 
 export const Footer: React.FC = () => {
+  const currentPage = useNavStore((state) => state.currentPage);
+  const setCurrentPage = useNavStore((state) => state.setCurrentPage);
+
+  const handleLegalNav = (e: React.MouseEvent, page: PageType) => {
+    e.preventDefault();
+    setCurrentPage(page);
+  };
+
   return (
     <footer className="site-footer-attached" id="site-footer">
       {/* Left: Follow us and Social Icons */}
@@ -18,18 +28,46 @@ export const Footer: React.FC = () => {
           Follow us
         </span>
         <div className="footer-social-icons">
-          <SocialButton name="Instagram" href="https://instagram.com" icon={<InstagramIcon />} />
-          <SocialButton name="Facebook" href="https://facebook.com" icon={<FacebookIcon />} />
-          <SocialButton name="YouTube" href="https://youtube.com" icon={<YouTubeIcon />} />
-          <SocialButton name="WhatsApp" href="https://whatsapp.com" icon={<WhatsAppIcon />} />
-          <SocialButton name="Telegram" href="https://telegram.org" icon={<TelegramIcon />} />
-          <SocialButton name="X" href="https://x.com" icon={<XTwitterIcon />} />
+          <SocialButton name="Instagram" href="https://www.instagram.com/cobra.techknowledgy/" icon={<InstagramIcon />} />
+          <SocialButton name="Facebook" href="https://www.facebook.com/share/1EQ5gaDhkb/" icon={<FacebookIcon />} />
+          <SocialButton name="YouTube" href="https://www.youtube.com/@cobratechknowledgy" icon={<YouTubeIcon />} />
+          <SocialButton name="WhatsApp" href="https://whatsapp.com/channel/0029VbBfu4c8V0tqQdsSZH3m" icon={<WhatsAppIcon />} />
+          <SocialButton name="Telegram" href="https://t.me/cobrainfotech" icon={<TelegramIcon />} />
+          <SocialButton name="X" href="https://x.com/cobrarealtech" icon={<XTwitterIcon />} />
         </div>
       </div>
 
-      {/* Right: Copyright notice */}
-      <div className="footer-copyright-text">
-        © 2026 COBRA. All rights reserved.
+      {/* Right: Legal links & Copyright notice */}
+      <div className="footer-right-group">
+        <nav className="footer-legal-links" aria-label="Legal and account links">
+          <a
+            href="/privacy-policy"
+            onClick={(e) => handleLegalNav(e, 'privacy-policy')}
+            className={`footer-legal-link ${currentPage === 'privacy-policy' ? 'is-active' : ''}`}
+          >
+            Privacy Policy
+          </a>
+          <span className="footer-legal-sep" aria-hidden="true">•</span>
+          <a
+            href="/terms-and-conditions"
+            onClick={(e) => handleLegalNav(e, 'terms-and-conditions')}
+            className={`footer-legal-link ${currentPage === 'terms-and-conditions' ? 'is-active' : ''}`}
+          >
+            Terms &amp; Conditions
+          </a>
+          <span className="footer-legal-sep" aria-hidden="true">•</span>
+          <a
+            href="/delete-account"
+            onClick={(e) => handleLegalNav(e, 'delete-account')}
+            className={`footer-legal-link ${currentPage === 'delete-account' ? 'is-active' : ''}`}
+          >
+            Delete Account
+          </a>
+        </nav>
+
+        <div className="footer-copyright-text">
+          © 2026 COBRA. All rights reserved.
+        </div>
       </div>
     </footer>
   );
