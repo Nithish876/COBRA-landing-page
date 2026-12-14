@@ -124,7 +124,7 @@ export const ProductsPage: React.FC = () => {
                 {/* Screen Container */}
                 <div className="products-phone-screen">
                   <img
-                    src="/assets/mobile_app_screenshot.png"
+                    src="/assets/COBRA_Note_Intro_Screenshots_01.png"
                     alt="ELDIDI NOTE Mobile App Screenshot"
                     className="products-phone-img"
                     loading="lazy"
