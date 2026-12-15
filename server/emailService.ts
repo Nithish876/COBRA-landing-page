@@ -386,7 +386,7 @@ This is an automated email. Please do not reply.`;
           Your Account Deletion Verification OTP:
         </div>
         <div style="display: inline-block; background-color: #022A48; color: #FFFFFF; font-size: 28px; font-weight: 800; letter-spacing: 6px; padding: 12px 26px; border-radius: 10px; font-family: monospace;">
-          [${escapeHtml(otp)}]
+          ${escapeHtml(otp)}
         </div>
         <div style="margin-top: 12px; font-size: 13px; color: #ED3237; font-weight: 600;">
           This OTP is valid for <strong>5 minutes</strong> and can be used only once.
