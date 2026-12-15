@@ -9,7 +9,7 @@ export const PrivacyPolicyPage: React.FC = () => {
       pillTitle="PRIVACY POLICY"
       iconSrc="/assets/COBRA Website - Icons - Privacy.svg"
       iconAlt="COBRA ELDIDI NOTE Privacy Policy"
-      headlinePrimary="COBRA ELDIDI NOTE –"
+      headlinePrimary="COBRA ELDIDI NOTE -"
       headlineAccent="PRIVACY POLICY"
       blocks={PRIVACY_POLICY_BLOCKS}
       finalBannerText="Your data, your control. • COBRA ELDIDI NOTE • Secured by COBRA Cyber Vault"

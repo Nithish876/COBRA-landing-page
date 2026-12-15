@@ -9,7 +9,7 @@ export const TermsAndConditionsPage: React.FC = () => {
       pillTitle="TERMS & CONDITIONS"
       iconSrc="/assets/COBRA Website - Icons - Security.svg"
       iconAlt="COBRA ELDIDI NOTE Terms and Conditions"
-      headlinePrimary="COBRA ELDIDI NOTE –"
+      headlinePrimary="COBRA ELDIDI NOTE -"
       headlineAccent="TERMS & CONDITIONS"
       blocks={TERMS_CONDITIONS_BLOCKS}
       finalBannerText="Your data. Your control. • COBRA — The Real Techknowledgy."
