@@ -135,7 +135,7 @@ export const RightSideNav: React.FC = () => {
         {/* 7. About COBRA */}
         <NavButton
           id="info"
-          label="About COBRA"
+          label="About Us"
           icon={<InfoNavIcon />}
           isActive={currentPage === 'about'}
           onClick={() => navigateTo('about')}
@@ -144,7 +144,7 @@ export const RightSideNav: React.FC = () => {
         {/* 8. Contact Us */}
         <NavButton
           id="contact"
-          label="Contact & Support"
+          label="Contact Us"
           icon={<ContactNavIcon />}
           isActive={currentPage === 'contact'}
           onClick={() => navigateTo('contact')}
