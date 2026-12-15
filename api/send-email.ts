@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { handleContactEmailRequest, type ServerEnv } from '../server/emailService.ts';
+import { handleContactEmailRequest } from '../server/emailService.js';
+import type { ServerEnv } from '../server/emailService.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<unknown> {
   const maybeReq = req as IncomingMessage & { body?: unknown };

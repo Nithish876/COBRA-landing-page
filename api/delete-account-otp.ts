@@ -1,8 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import {
-  handleDeleteAccountOtpRequest,
-  type ServerEnv,
-} from '../server/emailService.ts';
+import { handleDeleteAccountOtpRequest } from '../server/emailService.js';
+import type { ServerEnv } from '../server/emailService.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<unknown> {
   const maybeReq = req as IncomingMessage & { body?: unknown };
@@ -38,7 +36,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     res.statusCode = result.status;
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify(result.body));
-  } catch {
+  } catch (err) {
+    console.error('delete-account-otp error:', err);
     res.statusCode = 400;
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify({ success: false, error: 'Invalid request body' }));

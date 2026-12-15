@@ -31,7 +31,7 @@ export const App: React.FC = () => {
     } else if (currentPage === 'delete-account') {
       document.title = 'Delete Your COBRA Account | COBRA ELDIDI NOTE';
     } else {
-      document.title = 'COBRA - Uncompromised Security | Cyber Vault';
+      document.title = 'COBRA';
     }
   }, [currentPage]);
 
