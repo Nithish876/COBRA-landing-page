@@ -24,11 +24,18 @@ export const App: React.FC = () => {
 
   // Update browser tab title for dedicated legal / deletion routes
   useEffect(() => {
-    if (currentPage === 'privacy-policy') {
+    if (currentPage === 'elno-privacy' || currentPage === 'privacy-policy') {
       document.title = 'Privacy Policy | COBRA ELDIDI NOTE';
-    } else if (currentPage === 'terms-and-conditions') {
+    } else if (
+      currentPage === 'elno-t&c' ||
+      currentPage === 'elnoo-t&c' ||
+      currentPage === 'terms-and-conditions'
+    ) {
       document.title = 'Terms & Conditions | COBRA ELDIDI NOTE';
-    } else if (currentPage === 'delete-account') {
+    } else if (
+      currentPage === 'elno-account-deletion' ||
+      currentPage === 'delete-account'
+    ) {
       document.title = 'Delete Your COBRA Account | COBRA ELDIDI NOTE';
     } else {
       document.title = 'COBRA';
@@ -66,10 +73,14 @@ export const App: React.FC = () => {
         return <SecuritySection />;
       case 'privacy':
         return <PrivacyPage />;
+      case 'elno-privacy':
       case 'privacy-policy':
         return <PrivacyPolicyPage />;
+      case 'elno-t&c':
+      case 'elnoo-t&c':
       case 'terms-and-conditions':
         return <TermsAndConditionsPage />;
+      case 'elno-account-deletion':
       case 'delete-account':
         return <DeleteAccountPage />;
       case 'about':

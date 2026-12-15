@@ -41,25 +41,25 @@ export const Footer: React.FC = () => {
       <div className="footer-right-group">
         <nav className="footer-legal-links" aria-label="Legal and account links">
           <a
-            href="/privacy-policy"
-            onClick={(e) => handleLegalNav(e, 'privacy-policy')}
-            className={`footer-legal-link ${currentPage === 'privacy-policy' ? 'is-active' : ''}`}
+            href="/elno-privacy"
+            onClick={(e) => handleLegalNav(e, 'elno-privacy')}
+            className={`footer-legal-link ${currentPage === 'elno-privacy' || currentPage === 'privacy-policy' ? 'is-active' : ''}`}
           >
             Privacy Policy
           </a>
           <span className="footer-legal-sep" aria-hidden="true">•</span>
           <a
-            href="/terms-and-conditions"
-            onClick={(e) => handleLegalNav(e, 'terms-and-conditions')}
-            className={`footer-legal-link ${currentPage === 'terms-and-conditions' ? 'is-active' : ''}`}
+            href="/elno-t&c"
+            onClick={(e) => handleLegalNav(e, 'elno-t&c')}
+            className={`footer-legal-link ${currentPage === 'elno-t&c' || currentPage === 'elnoo-t&c' || currentPage === 'terms-and-conditions' ? 'is-active' : ''}`}
           >
             Terms &amp; Conditions
           </a>
           <span className="footer-legal-sep" aria-hidden="true">•</span>
           <a
-            href="/delete-account"
-            onClick={(e) => handleLegalNav(e, 'delete-account')}
-            className={`footer-legal-link ${currentPage === 'delete-account' ? 'is-active' : ''}`}
+            href="/elno-account-deletion"
+            onClick={(e) => handleLegalNav(e, 'elno-account-deletion')}
+            className={`footer-legal-link is-active`}
           >
             Delete Account
           </a>

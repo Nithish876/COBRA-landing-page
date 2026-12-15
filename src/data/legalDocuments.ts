@@ -7,8 +7,8 @@ export type LegalBlock =
 
 export const PRIVACY_POLICY_BLOCKS: LegalBlock[] = [
   { type: "title", text: "COBRA ELDIDI NOTE – Privacy Policy" },
-  { type: "meta", label: "Effective Date:", value: "13th December, 2026" },
-  { type: "meta", label: "Last Updated:", value: "13th December, 2026" },
+  { type: "meta", label: "Effective Date:", value: "December 13th, 2026" },
+  { type: "meta", label: "Last Updated:", value: "December 13th, 2026" },
 
   { type: "heading", text: "1. Introduction" },
   {
@@ -754,7 +754,7 @@ export const TERMS_CONDITIONS_BLOCKS: LegalBlock[] = [
   {
     type: "meta",
     label: "Effective Date:",
-    value: "13th December, 2026",
+    value: "December 13th, 2026",
   },
   { type: "paragraph", text: "Welcome to COBRA ELDIDI NOTE." },
   {
@@ -1895,7 +1895,7 @@ export const TERMS_CONDITIONS_BLOCKS: LegalBlock[] = [
   {
     type: "meta",
     label: "Effective Date:",
-    value: "13th December, 2026",
+    value: "December 13th, 2026",
   },
 
   { type: "heading", text: "Final Acknowledgement" },

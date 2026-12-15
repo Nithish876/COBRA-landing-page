@@ -637,16 +637,16 @@ export const DeleteAccountPage: React.FC = () => {
             {/* Bottom Related Links */}
             <div className="delete-footer-links-row">
               <a
-                href="/privacy-policy"
-                onClick={(e) => navigateTo(e, 'privacy-policy')}
+                href="/elno-privacy"
+                onClick={(e) => navigateTo(e, 'elno-privacy')}
                 className="legal-quick-link-chip"
               >
                 <span className="legal-quick-link-title">Privacy Policy</span>
                 <span className="legal-quick-link-desc">Review how COBRA handles and protects data</span>
               </a>
               <a
-                href="/terms-and-conditions"
-                onClick={(e) => navigateTo(e, 'terms-and-conditions')}
+                href="/elno-t&c"
+                onClick={(e) => navigateTo(e, 'elno-t&c')}
                 className="legal-quick-link-chip"
               >
                 <span className="legal-quick-link-title">Terms &amp; Conditions</span>

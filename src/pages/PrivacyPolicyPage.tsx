@@ -16,14 +16,14 @@ export const PrivacyPolicyPage: React.FC = () => {
       relatedLinks={[
         {
           label: 'Terms & Conditions',
-          page: 'terms-and-conditions',
-          href: '/terms-and-conditions',
+          page: 'elno-t&c',
+          href: '/elno-t&c',
           description: 'Read usage terms & licensing',
         },
         {
           label: 'Delete Your Account',
-          page: 'delete-account',
-          href: '/delete-account',
+          page: 'elno-account-deletion',
+          href: '/elno-account-deletion',
           description: 'Request permanent account deletion',
         },
       ]}

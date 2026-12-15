@@ -2,8 +2,12 @@ import { create } from 'zustand';
 import type { NavState, ActiveModal, PageType } from '../types';
 
 export const PATH_ONLY_PAGES: PageType[] = [
+  'elno-privacy',
   'privacy-policy',
+  'elno-t&c',
+  'elnoo-t&c',
   'terms-and-conditions',
+  'elno-account-deletion',
   'delete-account',
 ];
 
@@ -16,25 +20,46 @@ export const VALID_PAGES: PageType[] = [
   'privacy',
   'about',
   'contact',
+  'elno-privacy',
   'privacy-policy',
+  'elno-t&c',
+  'elnoo-t&c',
   'terms-and-conditions',
+  'elno-account-deletion',
   'delete-account',
 ];
+
+function safeDecodePath(rawPath: string): string {
+  try {
+    return decodeURIComponent(rawPath);
+  } catch {
+    return rawPath;
+  }
+}
 
 export function resolvePageFromLocation(): PageType {
   if (typeof window === 'undefined') return 'home';
 
-  const normalizedPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-  if (normalizedPath && normalizedPath !== '') {
-    const segment = normalizedPath.replace(/^\//, '') as PageType;
-    if (VALID_PAGES.includes(segment)) {
-      return segment;
+  const decodedPath = safeDecodePath(window.location.pathname)
+    .replace(/\/+$/, '')
+    .toLowerCase();
+
+  if (decodedPath && decodedPath !== '') {
+    const segment = decodedPath.replace(/^\//, '');
+    if (segment === 'elno-tc') return 'elno-t&c';
+    if (VALID_PAGES.includes(segment as PageType)) {
+      return segment as PageType;
     }
   }
 
-  const hash = window.location.hash.replace('#', '').toLowerCase() as PageType;
-  if (hash && VALID_PAGES.includes(hash)) {
-    return hash;
+  const decodedHash = safeDecodePath(window.location.hash)
+    .replace('#', '')
+    .toLowerCase();
+  if (decodedHash) {
+    if (decodedHash === 'elno-tc') return 'elno-t&c';
+    if (VALID_PAGES.includes(decodedHash as PageType)) {
+      return decodedHash as PageType;
+    }
   }
 
   return 'home';
@@ -45,7 +70,8 @@ function syncBrowserUrl(page: PageType) {
 
   if (PATH_ONLY_PAGES.includes(page)) {
     const targetPath = `/${page}`;
-    if (window.location.pathname !== targetPath || window.location.hash) {
+    const currentDecodedPath = safeDecodePath(window.location.pathname).toLowerCase();
+    if (currentDecodedPath !== targetPath || window.location.hash) {
       window.history.pushState({ page }, '', targetPath);
     }
   } else {

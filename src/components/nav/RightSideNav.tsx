@@ -116,7 +116,8 @@ export const RightSideNav: React.FC = () => {
         {/* 5. Cyber Vault Security */}
         <NavButton
           id="shield"
-          label="Cyber Vault Security"
+          // label="Cyber Vault Security"
+          label='Security'
           icon={<ShieldLockNavIcon />}
           isActive={currentPage === 'security'}
           onClick={() => navigateTo('security')}

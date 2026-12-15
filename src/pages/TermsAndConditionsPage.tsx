@@ -16,14 +16,14 @@ export const TermsAndConditionsPage: React.FC = () => {
       relatedLinks={[
         {
           label: 'Privacy Policy',
-          page: 'privacy-policy',
-          href: '/privacy-policy',
+          page: 'elno-privacy',
+          href: '/elno-privacy',
           description: 'How COBRA handles your information',
         },
         {
           label: 'Delete Your Account',
-          page: 'delete-account',
-          href: '/delete-account',
+          page: 'elno-account-deletion',
+          href: '/elno-account-deletion',
           description: 'Request permanent account deletion',
         },
       ]}
