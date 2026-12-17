@@ -45,7 +45,8 @@ export const Footer: React.FC = () => {
             onClick={(e) => handleLegalNav(e, 'elno-privacy')}
             className={`footer-legal-link ${currentPage === 'elno-privacy' || currentPage === 'privacy-policy' ? 'is-active' : ''}`}
           >
-            Privacy Policy
+            <span className="footer-legal-brand">ELDIDI NOTE</span>
+            <span className="footer-legal-title">Privacy Policy</span>
           </a>
           <span className="footer-legal-sep" aria-hidden="true">•</span>
           <a
@@ -53,7 +54,8 @@ export const Footer: React.FC = () => {
             onClick={(e) => handleLegalNav(e, 'elno-t&c')}
             className={`footer-legal-link ${currentPage === 'elno-t&c' || currentPage === 'elnoo-t&c' || currentPage === 'terms-and-conditions' ? 'is-active' : ''}`}
           >
-            Terms &amp; Conditions
+            <span className="footer-legal-brand">ELDIDI NOTE</span>
+            <span className="footer-legal-title">Terms &amp; Conditions</span>
           </a>
           <span className="footer-legal-sep" aria-hidden="true">•</span>
           <a
@@ -61,7 +63,8 @@ export const Footer: React.FC = () => {
             onClick={(e) => handleLegalNav(e, 'elno-account-deletion')}
             className={`footer-legal-link is-active`}
           >
-            Delete Account
+            <span className="footer-legal-brand">COBRA</span>
+            <span className="footer-legal-title">Delete Account</span>
           </a>
         </nav>
 

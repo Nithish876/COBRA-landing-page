@@ -126,7 +126,7 @@ export const RightSideNav: React.FC = () => {
         {/* 6. Zero-Knowledge Trust & Privacy */}
         <NavButton
           id="trust"
-          label="Trust & Privacy"
+          label="Privacy"
           icon={<TrustBadgeNavIcon />}
           isActive={currentPage === 'privacy'}
           onClick={() => navigateTo('privacy')}
